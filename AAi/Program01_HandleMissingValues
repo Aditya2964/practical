@@ -1,0 +1,20 @@
+import numpy as np
+import pandas as pd
+from sklearn.impute import SimpleImputer
+
+data = {
+    "Age": [25, np.nan, 30, 35, np.nan],
+    "Salary": [50000, 60000, np.nan, 80000, 75000],
+    "Experience": [2, 5, np.nan, 10, 7],
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+imputer = SimpleImputer(strategy="mean")
+df_imputed = pd.DataFrame(imputer.fit_transform(df), columns=df.columns)
+
+print("\nDataset After Handling Missing Values:")
+print(df_imputed)
